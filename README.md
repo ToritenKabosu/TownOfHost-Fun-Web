@@ -1,9 +1,10 @@
 # TownOfHost-Fun Web
+プライバシーポリシーは[こちら](https://town-of-host-fun.web.app/privacy-policy)
 
 ## どこを編集するか
 
 - ページの文章と配置: ルートの各 `.html` ファイル
-- ヘッダーとフッター: 各ページのHTML内。同じ内容を各ページに置いています
+- ヘッダーとフッター: 各ページのHTML内。同じ内容を各ページに置いてます
 - 英語訳: `js/shared/i18n.js`
 - 見た目: `css/`
 - ページごとの動作: `js/pages/`
@@ -23,3 +24,4 @@
 ## デプロイ
 
 `main` にpushすると、`.github/workflows/deploy-firebase-hosting.yml` がFirebase Hostingへデプロイします。GitHub Actionsには `FIREBASE_SERVICE_ACCOUNT_TOWN_OF_HOST_FUN` シークレットが必要です。
+こんなこと書いても仕方ないですね。
