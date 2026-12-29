@@ -27,7 +27,7 @@ window.I18N = {
     "foot.privacy": "プライバシーポリシー",
 
     "home.lead1": "Among Us の Mod「TownOfHost-Fun」の公式サイトです。",
-    "home.lead2": "役職の説明や導入方法、最新リリースの情報をまとめています。",
+    "home.lead2": "役職の説明や導入方法、最新リリースの情報を掲載しています。",
     "home.btn.download": "ダウンロード",
     "home.btn.wiki": "Wikiを開く",
     "home.card.support": "お問い合わせ",
