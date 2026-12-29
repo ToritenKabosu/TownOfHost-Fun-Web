@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.repository == 'TownOfHost-Fun/TownOfHost-Fun-Web'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
