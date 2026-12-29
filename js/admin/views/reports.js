@@ -1,6 +1,6 @@
 import { doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../../firebase.js";
-import { getSite, reportStatusOf, categoryLabel } from "../../common.js";
+import { db } from "../../shared/firebase.js";
+import { getSite, reportStatusOf, categoryLabel } from "../../shared/site.js";
 import { store } from "../store.js";
 import { openLog } from "../logviewer.js";
 import { $, $$, esc, toast, confirmBox, fmtDateTime, empty, skeleton, ICONS } from "../ui.js";

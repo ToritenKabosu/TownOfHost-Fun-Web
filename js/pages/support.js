@@ -3,12 +3,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
   db,
-  getSite, onSite, categoryNeedsVersion, categoryHint, categoryLabel, applySiteChrome, setupTheme, t, splitLogByMatch,
+  getSite, onSite, categoryNeedsVersion, categoryHint, categoryLabel, t, splitLogByMatch,
   ensureAnonymousAuth, rateLimitKey, isAdminUser,
   toast, escapeHtml, escapeAttr, fireWebhooks
-} from "./common.js";
-
-setupTheme();
+} from "../shared/site.js";
 
 let isAdmin = false;
 ensureAnonymousAuth()
@@ -95,53 +93,20 @@ if (versionSelectEl) {
 }
 
 function applySiteToPage(site) {
-  applySiteChrome();
-
   if (bannerEl) {
     bannerEl.textContent = site.banner || "";
     bannerEl.style.display = site.banner ? "block" : "none";
   }
 
-  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-  const setPlaceholder = (id, value) => { const el = document.getElementById(id); if (el) el.placeholder = value; };
-
-  setText("releases-heading", t("releases_heading"));
-  setText("releases-sub", t("releases_sub"));
-  setText("report-heading", t("report_heading"));
-  setText("report-sub", t("report_sub"));
-  setText("label-title", t("label_title"));
-  setText("label-category", t("label_category"));
-  setText("label-version", t("label_version"));
-  setText("label-detail", t("label_detail"));
-  const attachNote = document.getElementById("attach-note");
-  if (attachNote) {
-    attachNote.textContent = t("attach_note");
-    attachNote.style.display = t("attach_note") ? "block" : "none";
-  }
-  setText("label-log", t("label_log"));
-  setText("upload-hint", t("upload_hint"));
-  setText("label-image", t("label_image"));
-  setText("image-hint", t("image_hint"));
-  setText("log-note", t("log_note"));
-  setText("rate-note", t("rate_note"));
-  setText("submit-btn", t("submit_label"));
-  setText("done-heading", t("done_heading"));
-  setText("done-body", t("done_body"));
-  setText("done-again", t("done_again"));
-  setText("nav-report", t("nav_report"));
-  setText("nav-admin", t("nav_admin"));
-  setText("footer-text", t("footer"));
-  setPlaceholder("report-title", t("placeholder_title"));
-  setPlaceholder("report-log", t("paste_hint"));
-
-  const notice = document.getElementById("report-notice");
-  if (notice) {
-    const body = t("report_notice");
-    const link = site.ticket_url
-      ? ` <a href="${escapeAttr(site.ticket_url)}" target="_blank" rel="noopener">${escapeHtml(t("ticket_label"))}</a>`
-      : "";
-    notice.innerHTML = body ? escapeHtml(body) + link : link;
-    notice.style.display = (body || link) ? "block" : "none";
+  const ticketLink = document.getElementById("ticket-link");
+  if (ticketLink) {
+    if (site.ticket_url) {
+      ticketLink.href = site.ticket_url;
+      ticketLink.hidden = false;
+    } else {
+      ticketLink.removeAttribute("href");
+      ticketLink.hidden = true;
+    }
   }
 
   if (categorySelect) {
@@ -617,7 +582,7 @@ document.getElementById("done-again").addEventListener("click", () => {
   reportDone.style.display = "none";
 
   reportForm.style.display = "";
-  if (t("report_notice")) reportNotice.style.display = "";
+  reportNotice.style.display = "";
   document.getElementById("report-title").focus();
 });
 

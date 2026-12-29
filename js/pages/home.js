@@ -1,8 +1,6 @@
 import {
-  getSite, onSite, applySiteChrome, setupTheme, escapeHtml, escapeAttr
-} from "./common.js";
-
-setupTheme();
+  getSite, onSite, escapeHtml, escapeAttr
+} from "../shared/site.js";
 
 if (location.search.length > 1) {
   location.replace("/support" + location.search);
@@ -62,7 +60,6 @@ async function loadReleases() {
 }
 
 onSite((site) => {
-  applySiteChrome(site);
   loadReleases();
 });
 

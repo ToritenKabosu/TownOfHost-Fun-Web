@@ -3,7 +3,7 @@ import {
   GithubAuthProvider, signInWithPopup, deleteUser, getAdditionalUserInfo
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db, auth } from "./firebase.js";
+import { db, auth } from "../shared/firebase.js";
 
 const $ = (id) => document.getElementById(id);
 const errorBox = $("login-error");

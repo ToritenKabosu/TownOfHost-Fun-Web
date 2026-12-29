@@ -1,5 +1,3 @@
-// ヘッダーの検索。役職名でもページ名でも引ける
-// Wikiの _Sidebar.md からページ名を拾うだけなので、サイト側には何も持たない
 (function () {
   const box = document.getElementById("site-search");
   const panel = document.getElementById("site-search-result");

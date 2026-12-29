@@ -4,8 +4,6 @@ const WIKIS = {
   "TOH-F_English_wiki": { owner: "ToritenKabosu", repo: "TOH-F_English_wiki" },
 };
 
-// 表示している言語のWiki。英語ならそちらを既定にする
-// TOH-Kには英語版が無いので、Kのページだけは日本語のまま
 const DEFAULT_WIKI = window.SITE_LANG === "en" ? "TOH-F_English_wiki" : "TownOfHost-Fun";
 
 function wikiOf(name) {

@@ -2,7 +2,7 @@ import { doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.1
 import { signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-import { GITHUB_OWNER, GITHUB_REPO, LINKS } from "./config.js";
+import { GITHUB_OWNER, GITHUB_REPO, LINKS } from "./site-config.js";
 import { app, db, auth } from "./firebase.js";
 
 export { app, db, auth };
@@ -134,7 +134,7 @@ function mergeSite(data) {
   if (!data) return { ...DEFAULT_SITE };
   const merged = { ...DEFAULT_SITE, ...data };
 
-// 保存側にキーが無いとundefinedで上書きされてヘッダーのリンクごと消えるので、既定値で埋める
+// 設定にリンクがない場合は既定値を使う。
   merged.links = { ...DEFAULT_SITE.links };
   Object.entries(data.links || {}).forEach(([key, value]) => {
     if (value) merged.links[key] = value;
@@ -210,29 +210,6 @@ export function categoryLabel(key) {
   return c ? localized(c, "label") : (key || "未分類");
 }
 
-export function applySiteChrome() {
-  const site = siteConfig;
-  const setText = (id, text) => {
-    const el = document.getElementById(id);
-    if (el && text) el.textContent = text;
-  };
-
-  const setHref = (id, url) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (url) el.href = url;
-    else el.style.display = "none";
-  };
-  setText("site-name", site.site_name);
-  setText("site-badge", site.badge);
-  setHref("link-github", site.links.github);
-  setHref("link-wiki", site.links.wiki);
-  setHref("link-twitter", site.links.twitter);
-  document.title = document.body.dataset.pageTitle
-    ? `${document.body.dataset.pageTitle} | ${site.site_name}`
-    : `${site.site_name} ${site.badge}`;
-}
-
 // Modが試合開始時にログに出してる "============== 3試合目 ==============" のやつ
 const MATCH_MARK = /^.*?={5,}\s*(\d+)\s*試合目\s*={5,}.*$/gm;
 
@@ -262,13 +239,6 @@ export function splitLogByMatch(text) {
     });
   }
   return segments;
-}
-
-export function setupTheme() {
-  document.documentElement.dataset.theme = "light";
-  const btn = document.getElementById("theme-toggle");
-  if (btn) btn.remove();
-  try { localStorage.removeItem("theme"); } catch { }
 }
 
 export function toast(msg) {

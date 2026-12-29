@@ -1,5 +1,5 @@
 import { doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../../firebase.js";
+import { db } from "../../shared/firebase.js";
 import { store } from "../store.js";
 import { $, esc, toast, empty, skeleton } from "../ui.js";
 

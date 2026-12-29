@@ -678,17 +678,6 @@ button.log-link {
   white-space: pre-wrap;
 }
 
-.hide-nav_github #link-github,
-.hide-nav_wiki #link-wiki,
-.hide-nav_report #nav-report,
-.hide-nav_admin #nav-admin,
-.hide-nav_theme #theme-toggle,
-.hide-releases #releases,
-.hide-report_form #report,
-.hide-policy #link-policy,
-.hide-tech_limits #link-tech,
-.hide-role_porting #link-porting { display: none !important; }
-
 .doc-body { line-height: 1.9; }
 
 .doc-body h3 {

@@ -1,6 +1,6 @@
 import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../../firebase.js";
-import { getSite, getWebhookEndpoints, setWebhookEndpoints, webhookBody, EVENT_LABELS } from "../../common.js";
+import { db } from "../../shared/firebase.js";
+import { getSite, getWebhookEndpoints, setWebhookEndpoints, webhookBody, EVENT_LABELS } from "../../shared/site.js";
 import { $, $$, esc, toast, isTyping, empty } from "../ui.js";
 
 let root;

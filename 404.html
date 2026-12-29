@@ -27,13 +27,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/js/i18n.js"></script>
-  <script src="/js/display-config.js"></script>
+  <script src="/js/shared/i18n.js"></script>
+  <script src="/js/shared/search.js" defer></script>
 </head>
 <body>
 
-  <header id="site-header"></header>
-  <script src="/js/nav.js"></script>
+  <header class="top-nav">
+    <div class="brand">
+      <a class="brand-home" href="/" aria-label="ホームへ">
+        <img class="brand-icon" src="/assets/tohf-icon.png" alt="" width="140" height="140">
+        <span class="brand-mark"><img class="brand-logo" src="/assets/tohf-logo.png" alt="TownOfHost-Fun" width="700" height="120"></span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="/" data-i18n="nav.home">ホーム</a>
+      <a class="nav-btn" href="/download" data-i18n="nav.download">ダウンロード</a>
+      <a class="nav-btn" href="/wiki" data-i18n="nav.wiki">Wiki</a>
+      <a class="nav-btn" href="/support" data-i18n="nav.support">お問い合わせ</a>
+      <a class="nav-btn" href="/terms-of-use" data-i18n="nav.terms">利用規約</a>
+      <a class="nav-btn" href="/privacy-policy" data-i18n="nav.privacy">プライバシーポリシー</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-btn" id="link-github" href="https://github.com/ToritenKabosu/TownOfHost-Fun" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-btn" id="link-twitter" href="https://x.com/TownOfHost_Fun" target="_blank" rel="noopener">X</a>
+    </nav>
+    <div class="nav-search">
+      <input type="search" id="site-search" placeholder="役職やページを検索" data-i18n-ph="nav.search" data-i18n-label="nav.search" autocomplete="off">
+      <div id="site-search-result" class="nav-search-result" hidden></div>
+    </div>
+  </header>
 
   <main>
     <section class="home-hero">
@@ -49,8 +70,32 @@
     </section>
   </main>
 
-  <div id="site-footer"></div>
-  <script src="/js/footer.js"></script>
+  <div class="site-foot">
+    <nav class="footer-links">
+      <a href="/"><span class="f-kicker">Home</span><span data-i18n="nav.home">ホーム</span></a>
+      <a href="/download"><span class="f-kicker">Download</span><span data-i18n="foot.download">最新版のダウンロード</span></a>
+      <a href="/wiki"><span class="f-kicker">Wiki</span><span data-i18n="foot.wiki">役職と機能の説明</span></a>
+      <a href="/support"><span class="f-kicker">Support</span><span data-i18n="foot.support">お問い合わせ</span></a>
+      <a href="/privacy-policy"><span class="f-kicker">Privacy Policy</span><span data-i18n="foot.privacy">プライバシーポリシー</span></a>
+      <a href="/terms-of-use"><span class="f-kicker">Terms of Use</span><span data-i18n="foot.terms">利用規約</span></a>
+      <a href="/technical-limits"><span class="f-kicker">Technical Limits</span><span data-i18n="foot.limits">Modで実現可能なこと</span></a>
+      <a href="/role-porting"><span class="f-kicker">Role Porting</span><span data-i18n="foot.porting">役職の移植について</span></a>
+    </nav>
+    <div class="foot-lang">
+      <label for="lang-select" data-i18n="nav.lang">言語</label>
+      <select class="lang-select" id="lang-select">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <footer>
+      <p class="credit-title">TownOfHost-Fun</p>
+      <p>© 2026 ToritenKabosu. Licensed under GPL-3.0.</p>
+      <p>An unofficial mod forked from TownOfHost / TownOfHost-K.</p>
+      <p>Among Us is a trademark of Innersloth LLC.</p>
+      <p>This site and mod are not affiliated with Innersloth LLC.</p>
+    </footer>
+  </div>
 
 </body>
 </html>

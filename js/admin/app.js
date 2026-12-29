@@ -1,6 +1,6 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { auth, db } from "../firebase.js";
+import { auth, db } from "../shared/firebase.js";
 import { store, onStore, notify, startStore, stopStore } from "./store.js";
 import { $, $$, esc, toast, skeleton } from "./ui.js";
 
@@ -95,8 +95,7 @@ async function enter(user) {
   startStore();
   html.classList.add("authed");
 
-  // 共通設定（ステータス・カテゴリ・Webhook）は common.js から取る。画面の表示を止めないよう後から読む
-  import("../common.js").then(({ onSite, onWebhookConfig }) => {
+  import("../shared/site.js").then(({ onSite, onWebhookConfig }) => {
     onSite(() => notify("site"));
     onWebhookConfig(() => notify("webhooks"));
   });

@@ -1,4 +1,3 @@
-// この値はブラウザに配られるので秘密ではない、プロジェクトの識別子として使うだけ
 export const firebaseConfig = {
   apiKey: "AIzaSyDKgR6WBaqx3p4xoMFdGZiZPqoPA5DE7JY",
   authDomain: "town-of-host-fun.firebaseapp.com",

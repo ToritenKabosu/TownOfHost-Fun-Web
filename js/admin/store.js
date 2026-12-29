@@ -2,7 +2,7 @@
 import {
   collection, onSnapshot, query, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../firebase.js";
+import { db } from "../shared/firebase.js";
 
 export const store = {
   contacts: [], logs: [], admins: [], invites: [], versions: [], announcements: [],

@@ -27,13 +27,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/js/i18n.js"></script>
-  <script src="/js/display-config.js"></script>
+  <script src="/js/shared/i18n.js"></script>
+  <script src="/js/shared/search.js" defer></script>
 </head>
 <body>
 
-  <header id="site-header"></header>
-  <script src="/js/nav.js"></script>
+  <header class="top-nav">
+    <div class="brand">
+      <a class="brand-home" href="/" aria-label="ホームへ">
+        <img class="brand-icon" src="/assets/tohf-icon.png" alt="" width="140" height="140">
+        <span class="brand-mark"><img class="brand-logo" src="/assets/tohf-logo.png" alt="TownOfHost-Fun" width="700" height="120"></span>
+      </a>
+      <span class="badge">Support</span>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="/" data-i18n="nav.home">ホーム</a>
+      <a class="nav-btn" href="/download" data-i18n="nav.download">ダウンロード</a>
+      <a class="nav-btn" href="/wiki" data-i18n="nav.wiki">Wiki</a>
+      <a class="nav-btn is-current" href="/support" aria-current="page" data-i18n="nav.support">お問い合わせ</a>
+      <a class="nav-btn" href="/terms-of-use" data-i18n="nav.terms">利用規約</a>
+      <a class="nav-btn" href="/privacy-policy" data-i18n="nav.privacy">プライバシーポリシー</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-btn" id="link-github" href="https://github.com/ToritenKabosu/TownOfHost-Fun" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-btn" id="link-twitter" href="https://x.com/TownOfHost_Fun" target="_blank" rel="noopener">X</a>
+    </nav>
+    <div class="nav-search">
+      <input type="search" id="site-search" placeholder="役職やページを検索" data-i18n-ph="nav.search" data-i18n-label="nav.search" autocomplete="off">
+      <div id="site-search-result" class="nav-search-result" hidden></div>
+    </div>
+  </header>
 
   <main>
 
@@ -49,10 +71,13 @@
         <div class="report-done" id="report-done" style="display:none;">
           <div class="done-mark"></div>
           <h3 id="done-heading" data-i18n="support.done">送信しました</h3>
-          <p id="done-body"></p>
+          <p id="done-body" data-i18n="support.doneBody">ご協力ありがとうございます。送信していただいた内容は開発者が確認します。</p>
           <button class="btn" id="done-again" type="button" data-i18n="support.again">続けて報告する</button>
         </div>
-        <div class="report-notice" id="report-notice"></div>
+        <div class="report-notice" id="report-notice">
+          <span data-i18n="support.notice">このフォームでの送信内容に対して、個別の返信は行っていません。</span>
+          <a id="ticket-link" target="_blank" rel="noopener" hidden data-i18n="support.ticket">返信が必要な場合はDiscordサーバーからチケットを発行してください</a>
+        </div>
         <form id="report-form">
            </label>
           <div class="field"><span id="label-category" data-i18n="support.category">種類</span>
@@ -63,12 +88,12 @@
             <select id="report-version"></select>
           </label>
           <label><span id="label-title" data-i18n="support.title">タイトル</span>
-            <input type="text" id="report-title" required maxlength="50">
+            <input type="text" id="report-title" required maxlength="50" placeholder="送信内容の簡単な説明" data-i18n-ph="support.titlePlaceholder">
 
           <label><span id="label-detail" data-i18n="support.detail">詳細</span>
             <textarea id="report-content" rows="5" maxlength="2000"></textarea>
           </label>
-          <div class="attach-note" id="attach-note"></div>
+          <div class="attach-note" id="attach-note" data-i18n="support.attachNote">ゲーム内の不具合報告の場合はログファイルの添付をお願いします。画像の添付は任意ですが、お持ちの場合は送信していただけると助かります。</div>
           <label><span id="label-log" data-i18n="support.log">ゲームログ（任意）</span>
             <div class="upload-zone" id="upload-zone">
               <span id="upload-hint" data-i18n="support.log.hint">ログファイル（.txt / .log）をドラッグ＆ドロップ、またはクリックして選択（複数可）</span>
@@ -76,8 +101,8 @@
             </div>
             <div id="file-name" class="section-sub"></div>
             <select id="log-segment" style="display:none;"></select>
-            <textarea id="report-log" rows="4"></textarea>
-            <span class="field-note" id="log-note"></span>
+            <textarea id="report-log" rows="4" placeholder="ログを直接貼り付けることもできます" data-i18n-ph="support.pasteHint"></textarea>
+            <span class="field-note" id="log-note" data-i18n="support.logNote">ログファイルは1回の送信につき3MBまで、ファイル数の制限はありません。</span>
           </label>
           <label><span id="label-image" data-i18n="support.image">画像（任意）</span>
             <div class="upload-zone" id="image-zone">
@@ -88,18 +113,42 @@
           </label>
           <div class="progress-bar" id="upload-progress" style="display:none;"><div></div></div>
           <button type="submit" class="btn" id="submit-btn" data-i18n="support.send">送信する</button>
-          <span class="field-note" id="rate-note"></span>
+          <span class="field-note" id="rate-note" data-i18n="support.rateNote">30分間につき2件まで送信できます。</span>
         </form>
       </div>
     </section>
 
   </main>
 
-  <div id="site-footer"></div>
-  <script src="/js/footer.js"></script>
+  <div class="site-foot">
+    <nav class="footer-links">
+      <a href="/"><span class="f-kicker">Home</span><span data-i18n="nav.home">ホーム</span></a>
+      <a href="/download"><span class="f-kicker">Download</span><span data-i18n="foot.download">最新版のダウンロード</span></a>
+      <a href="/wiki"><span class="f-kicker">Wiki</span><span data-i18n="foot.wiki">役職と機能の説明</span></a>
+      <a href="/support"><span class="f-kicker">Support</span><span data-i18n="foot.support">お問い合わせ</span></a>
+      <a href="/privacy-policy"><span class="f-kicker">Privacy Policy</span><span data-i18n="foot.privacy">プライバシーポリシー</span></a>
+      <a href="/terms-of-use"><span class="f-kicker">Terms of Use</span><span data-i18n="foot.terms">利用規約</span></a>
+      <a href="/technical-limits"><span class="f-kicker">Technical Limits</span><span data-i18n="foot.limits">Modで実現可能なこと</span></a>
+      <a href="/role-porting"><span class="f-kicker">Role Porting</span><span data-i18n="foot.porting">役職の移植について</span></a>
+    </nav>
+    <div class="foot-lang">
+      <label for="lang-select" data-i18n="nav.lang">言語</label>
+      <select class="lang-select" id="lang-select">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <footer>
+      <p class="credit-title">TownOfHost-Fun</p>
+      <p>© 2026 ToritenKabosu. Licensed under GPL-3.0.</p>
+      <p>An unofficial mod forked from TownOfHost / TownOfHost-K.</p>
+      <p>Among Us is a trademark of Innersloth LLC.</p>
+      <p>This site and mod are not affiliated with Innersloth LLC.</p>
+    </footer>
+  </div>
 
   <div id="toast" class="toast" style="display:none;"></div>
 
-  <script type="module" src="/js/support.js"></script>
+  <script type="module" src="/js/pages/support.js"></script>
 </body>
 </html>

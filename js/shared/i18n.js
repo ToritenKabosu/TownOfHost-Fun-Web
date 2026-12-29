@@ -1,6 +1,3 @@
-// サイトの多言語対応。HTMLに data-i18n="キー" を付けると、そこが差し替わる
-// 属性は data-i18n-ph（placeholder）/ data-i18n-label（aria-label）
-// 管理者ページは対象外。日本語のまま使う
 window.SITE_LANGS = [
   { code: "ja", label: "日本語" },
   { code: "en", label: "English" },
@@ -64,6 +61,14 @@ window.I18N = {
     "support.image": "画像（任意）",
     "support.image.hint": "スクリーンショットをドラッグ＆ドロップ、またはクリックして選択（最大4枚）",
     "support.send": "送信する",
+    "support.notice": "このフォームでの送信内容に対して、個別の返信は行っていません。",
+    "support.ticket": "返信が必要な場合はDiscordサーバーからチケットを発行してください",
+    "support.doneBody": "ご協力ありがとうございます。送信していただいた内容は開発者が確認します。",
+    "support.attachNote": "ゲーム内の不具合報告の場合はログファイルの添付をお願いします。画像の添付は任意ですが、お持ちの場合は送信していただけると助かります。",
+    "support.titlePlaceholder": "送信内容の簡単な説明",
+    "support.pasteHint": "ログを直接貼り付けることもできます",
+    "support.logNote": "ログファイルは1回の送信につき3MBまで、ファイル数の制限はありません。",
+    "support.rateNote": "30分間につき2件まで送信できます。",
 
     "dl.title": "ダウンロード",
     "dl.sub": "最新版の入手と、導入のしかた",
@@ -103,12 +108,6 @@ window.I18N = {
     "doc.privacyPolicy": "プライバシーポリシー",
     "doc.privacyPolicy.sub": "TownOfHost-Funおよび関連サービスにおけるデータの取扱い",
   },
-
-
-
-
-
-
 
   en: {
     "nav.home": "Home",
@@ -167,6 +166,14 @@ window.I18N = {
     "support.image": "Images (optional)",
     "support.image.hint": "Drop screenshots here, or click to choose (up to 4)",
     "support.send": "Send",
+    "support.notice": "We do not reply individually to messages sent through this form.",
+    "support.ticket": "If you need a reply, open a ticket on our Discord server",
+    "support.doneBody": "Thank you. The developer will look through what you sent.",
+    "support.attachNote": "For in-game bug reports, please attach the log file. Images are optional, but helpful if you have them.",
+    "support.titlePlaceholder": "A short summary of your message",
+    "support.pasteHint": "You can also paste the log directly",
+    "support.logNote": "Log files are limited to 3 MB per submission, with no file-count limit.",
+    "support.rateNote": "You can send up to 2 messages every 30 minutes.",
 
     "dl.title": "Download",
     "dl.sub": "Get the latest version and install it",
@@ -230,7 +237,6 @@ window.I18N = {
   window.SITE_LANG = detect();
   document.documentElement.lang = window.SITE_LANG;
 
-  // 訳が無いキーは日本語に落とす。空欄になるより読める
   window.t = function (key) {
     const dict = window.I18N[window.SITE_LANG] || {};
     return dict[key] ?? window.I18N.en[key] ?? window.I18N.ja[key] ?? key;
@@ -242,17 +248,24 @@ window.I18N = {
     location.reload();
   };
 
-  window.applyI18n = function (root) {
-    (root || document).querySelectorAll("[data-i18n]").forEach(el => {
+  window.applyI18n = function (root = document) {
+    if (window.SITE_LANG !== "en") return;
+    root.querySelectorAll("[data-i18n]").forEach(el => {
       el.textContent = window.t(el.dataset.i18n);
     });
-    (root || document).querySelectorAll("[data-i18n-ph]").forEach(el => {
+    root.querySelectorAll("[data-i18n-ph]").forEach(el => {
       el.placeholder = window.t(el.dataset.i18nPh);
     });
-    (root || document).querySelectorAll("[data-i18n-label]").forEach(el => {
+    root.querySelectorAll("[data-i18n-label]").forEach(el => {
       el.setAttribute("aria-label", window.t(el.dataset.i18nLabel));
     });
   };
 
-  document.addEventListener("DOMContentLoaded", () => window.applyI18n());
+  document.addEventListener("DOMContentLoaded", () => {
+    window.applyI18n();
+    const languageSelect = document.getElementById("lang-select");
+    if (!languageSelect) return;
+    languageSelect.value = window.SITE_LANG;
+    languageSelect.addEventListener("change", () => window.setLang(languageSelect.value));
+  });
 })();

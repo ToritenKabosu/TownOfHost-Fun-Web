@@ -1,6 +1,4 @@
-import { getSite, onSite, applySiteChrome, setupTheme, escapeHtml, escapeAttr } from "./common.js";
-
-setupTheme();
+import { getSite, onSite, escapeHtml, escapeAttr } from "../shared/site.js";
 
 const latestEl = document.getElementById("latest-release");
 const historyEl = document.getElementById("release-history");
@@ -104,6 +102,5 @@ async function loadReleases() {
 }
 
 onSite((site) => {
-  applySiteChrome(site);
   loadReleases();
 });

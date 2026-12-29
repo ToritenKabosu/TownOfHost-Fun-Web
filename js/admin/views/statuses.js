@@ -1,6 +1,6 @@
 import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../../firebase.js";
-import { getSite } from "../../common.js";
+import { db } from "../../shared/firebase.js";
+import { getSite } from "../../shared/site.js";
 import { store } from "../store.js";
 import { $, esc, toast, confirmBox, isTyping, withBusy } from "../ui.js";
 

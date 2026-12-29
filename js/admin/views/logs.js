@@ -1,5 +1,5 @@
 import { doc, deleteDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { db } from "../../firebase.js";
+import { db } from "../../shared/firebase.js";
 import { store } from "../store.js";
 import { openLog } from "../logviewer.js";
 import { esc, toast, confirmBox, fmtDateTime, formatChars, empty, skeleton } from "../ui.js";
