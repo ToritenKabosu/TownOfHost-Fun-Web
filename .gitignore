@@ -4,3 +4,5 @@ backup/
 firebase-debug.log
 firebase-debug.*.log
 /docs/privacy-policy-revision-draft.md
+node_modules/
+dist/
