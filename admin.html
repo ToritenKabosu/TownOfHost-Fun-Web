@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>管理画面 | TownOfHost-Fun</title>
+  <meta name="description" content="管理者用のページです。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TownOfHost-Fun">
+  <meta property="og:title" content="管理画面 | TownOfHost-Fun">
+  <meta property="og:description" content="管理者用のページです。">
+  <meta property="og:url" content="https://town-of-host-fun.web.app/admin">
+  <meta property="og:image" content="https://town-of-host-fun.web.app/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TownOfHost_Fun">
+  <meta name="theme-color" content="#291380">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="140x140" href="/assets/tohf-icon.png">
+  <link rel="apple-touch-icon" href="/assets/tohf-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
+  <link rel="modulepreload" href="/js/admin/app.js">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <!-- 前回ログインできていた端末では、認証の確認を待たずに画面の枠を先に出す -->
+  <script>try { if (localStorage.getItem("tohf-admin") === "1") document.documentElement.classList.add("hinted"); } catch (e) {}</script>
+</head>
+<body>
+
+  <div class="splash" aria-hidden="true"><div class="spinner"></div></div>
+
+  <div class="shell" id="shell">
+    <aside class="side" id="side">
+      <a class="side-brand" href="#/reports">
+        <img src="/assets/tohf-icon.png" alt="" width="34" height="34">
+        <span><b>TownOfHost-Fun</b><small>Admin</small></span>
+      </a>
+      <nav id="side-nav">
+        <div class="side-group">受信</div>
+        <a href="#/reports" data-route="reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span>報告</span><span class="count" id="count-reports"></span></a>
+        <a href="#/logs" data-route="logs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5M9 13h6M9 17h6"/></svg><span>ログ</span></a>
+        <div class="side-group">コンテンツ</div>
+        <a href="#/announcements" data-route="announcements"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1ZM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span>お知らせ</span></a>
+        <div class="side-group">設定</div>
+        <a href="#/statuses" data-route="statuses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12 12 20l-8-8V4h8l8 8ZM8.5 8.5h.01"/></svg><span>ステータス・カテゴリ</span></a>
+        <a href="#/versions" data-route="versions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg><span>バージョン</span></a>
+        <a href="#/webhooks" data-route="webhooks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Webhook</span></a>
+        <a href="#/team" data-route="team"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 20v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8"/></svg><span>管理者・招待</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-links">
+          <a href="/" target="_blank" rel="noopener">サイトを開く ↗</a>
+        </div>
+        <div class="side-user">
+          <div class="avatar" id="user-avatar">?</div>
+          <div class="who"><b id="user-name">…</b><span>管理者</span></div>
+          <button class="btn sm" id="logout-btn" type="button">ログアウト</button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn icon menu-btn" id="menu-btn" type="button" aria-label="メニュー"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1 id="page-title">報告</h1>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/admin/app.js"></script>
+</body>
+</html>

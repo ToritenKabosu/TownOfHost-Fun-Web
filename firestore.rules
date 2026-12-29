@@ -1,0 +1,175 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ───────── 共通関数 ─────────
+
+    // admins/<uid> ドキュメントが存在すれば管理者
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // 連投の制限に使う単位。フレンドコードがあればそちらを優先する。
+    // UIDはブラウザを変えると別物になるが、フレンドコードは端末を変えても同じため。
+    function rateKeyFor(d) {
+      return (d.friendcode != null && d.friendcode != '')
+        ? 'fc_' + d.friendcode.lower()
+        : 'uid_' + request.auth.uid;
+    }
+
+    // 同じ書き込みの中で、回数の記録も一緒に更新されたかどうか。
+    // 記録を伴わない送信を弾くためのもの。
+    function rateRecorded(d) {
+      return getAfter(/databases/$(database)/documents/rate/$(rateKeyFor(d))).data.last_at == request.time;
+    }
+
+    // 報告フォームからの新規レコードの形式チェック
+    function isValidContact() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['id', 'title', 'content', 'category', 'version',
+                               'friendcode', 'platform', 'au_version',
+                               'log_url', 'log_doc', 'source', 'created_at', 'status', 'number'])
+        && d.title is string
+        && d.title.size() > 0
+        && d.title.size() <= 200
+        && (!('content' in d.keys()) || d.content == null || (d.content is string && d.content.size() <= 2000))
+        // カテゴリは管理者ページで自由に定義できるため、値そのものは検証しない
+        && (!('category' in d.keys()) || d.category == null || (d.category is string && d.category.size() <= 40))
+        // ドキュメントIDの一部に使うので、使える文字を絞る
+        && (!('friendcode' in d.keys()) || d.friendcode == null || (d.friendcode is string && d.friendcode.matches('^[A-Za-z0-9#_-]{1,40}$')))
+        && (!('number' in d.keys()) || d.number is int)
+        && d.source in ['web-report-form', 'in-game'];
+    }
+
+    // ログ本文の形式チェック。1ドキュメント1MBの上限に収まるよう文字数を制限する。
+    function isValidLog() {
+      let d = request.resource.data;
+      // part/total/group は分割送信用。1件目のドキュメントIDを group にして束ねる。
+      return d.keys().hasOnly(['text', 'created_at', 'source', 'version', 'friendcode', 'filename',
+                               'part', 'total', 'group'])
+        && d.text is string
+        && d.text.size() > 0
+        && d.text.size() <= 850000
+        && d.source in ['in-game', 'web-paste', 'web-file']
+        && (!('total' in d) || (d.total is int && d.total >= 1 && d.total <= 6))
+        && (!('part' in d) || (d.part is int && d.part >= 1 && d.part <= 6))
+        && (!('group' in d) || (d.group is string && d.group.size() <= 60));
+    }
+
+    // ───────── コレクション ─────────
+
+    // 管理者判定用。ログイン直後の自己判定と、管理者による名簿の管理に使う。
+    match /admins/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow update, delete: if isAdmin();
+
+      // 管理者による追加か、未使用の招待コードを持つ本人による登録のみ
+      allow create: if isAdmin() || (
+        request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.invite is string
+        && exists(/databases/$(database)/documents/invites/$(request.resource.data.invite))
+        && get(/databases/$(database)/documents/invites/$(request.resource.data.invite)).data.used == false
+      );
+    }
+
+    // 管理者を増やすための招待コード。発行は管理者だけ。
+    match /invites/{code} {
+      allow list, get: if isAdmin();
+      allow create, delete: if isAdmin();
+
+      // 使用済みにする更新だけ、ログイン済みの本人に許可する
+      allow update: if request.auth != null
+        && resource.data.used == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'used_by', 'used_at'])
+        && request.resource.data.used == true
+        && request.resource.data.used_by == request.auth.uid;
+    }
+
+    // バージョン一覧（ドキュメントIDがバージョン名）。閲覧は全員。
+    match /mod_versions/{versionId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ゲーム起動時のお知らせバナー。公開中のものだけ全員が読める。
+    match /announcements/{id} {
+      allow get, list: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 受付箱。作成は全員に許可するが、閲覧できるのは管理者のみ。
+    // 送信後にログだけを追加できるよう、log_url の更新だけは一般ユーザーにも許可する。
+    match /contact/{contactId} {
+      // 管理者は連投の制限を受けない
+      allow create: if request.auth != null
+        && isValidContact()
+        && (isAdmin() || rateRecorded(request.resource.data));
+      allow update: if isAdmin()
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['log_url', 'log_doc']);
+      allow read, delete: if isAdmin();
+    }
+
+    // ゲームログの本文。Storageを使わずFirestoreに直接保存する。
+    // 作成は誰でも可（ゲーム・サイトの両方から）。閲覧は管理者のみ。
+    match /logs/{logId} {
+      allow create: if isValidLog();
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // 連投の制限。報告の作成と同時に更新される。
+    // window_at が枠の開始時刻、count がその枠で送った件数。
+    match /rate/{key} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['window_at', 'count', 'last_at'])
+        && request.resource.data.count == 1
+        && request.resource.data.window_at == request.time
+        && request.resource.data.last_at == request.time;
+
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['window_at', 'count', 'last_at'])
+        && request.resource.data.last_at == request.time
+        && (
+          // 30分たっていれば新しい枠を開始できる
+          (resource.data.window_at < request.time - duration.value(30, 'm')
+            && request.resource.data.count == 1
+            && request.resource.data.window_at == request.time)
+          ||
+          // 同じ枠の中では2件目まで
+          (resource.data.window_at >= request.time - duration.value(30, 'm')
+            && request.resource.data.window_at == resource.data.window_at
+            && request.resource.data.count == resource.data.count + 1
+            && request.resource.data.count <= 2)
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 報告の連番。1ずつ増やす更新だけを誰にでも許可する。
+    match /config/counters {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['report_seq'])
+        && request.resource.data.report_seq == 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['report_seq'])
+        && request.resource.data.report_seq == resource.data.report_seq + 1;
+    }
+
+    // 通知Webhookなどのサイト設定。
+    // 注意: 閲覧者のブラウザから送信するため read は全員に許可している。
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 上記以外はすべて拒否（旧 tickets コレクションもここで閉じる）
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

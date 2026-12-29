@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダウンロード | TownOfHost-Fun</title>
+  <!-- ogp -->
+  <meta name="description" content="TownOfHost-Fun の最新版の入手と、導入のしかた。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TownOfHost-Fun">
+  <meta property="og:title" content="ダウンロード | TownOfHost-Fun">
+  <meta property="og:description" content="TownOfHost-Fun の最新版の入手と、導入のしかた。">
+  <meta property="og:url" content="https://town-of-host-fun.web.app/download">
+  <meta property="og:image" content="https://town-of-host-fun.web.app/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TownOfHost_Fun">
+  <meta name="theme-color" content="#5b2fd4">
+  <!-- /ogp -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="140x140" href="/assets/tohf-icon.png">
+  <link rel="apple-touch-icon" href="/assets/tohf-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/i18n.js"></script>
+  <script src="/js/display-config.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+  <script src="/js/nav.js"></script>
+
+  <main>
+
+    <section>
+      <div class="section-header">
+        <div>
+          <h1 data-i18n="dl.title">ダウンロード</h1>
+          <div class="section-sub" data-i18n="dl.sub">最新版の入手と、導入のしかた</div>
+        </div>
+      </div>
+
+      <div id="latest-release" class="card">
+        <p class="doc-note" data-i18n="common.loading">読み込み中...</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <div><h2 data-i18n="dl.how">導入のしかた</h2></div>
+      </div>
+
+      <div class="card doc-body">
+        <ol class="steps">
+          <li>
+            <b data-i18n="dl.s1">Among Us を用意する</b>
+            <p data-i18n="dl.s1.body">対応しているバージョンは、上のリリースの説明に書かれています。違うバージョンだと起動しません。</p>
+          </li>
+          <li>
+            <b data-i18n="dl.s2">導入先のフォルダを開く</b>
+            <p data-i18n="dl.s2.body">Steamならライブラリで Among Us を右クリックし、「管理」→「ローカルファイルを閲覧」で開けます。</p>
+          </li>
+          <li>
+            <b data-i18n="dl.s3">ダウンロードしたzipを展開して、中身をそのフォルダに入れる</b>
+            <p data-i18n="dl.s3.body">すでに他のModが入っている場合は、別の場所にコピーしたAmong Usへ入れてください。混ぜると動きません。</p>
+          </li>
+          <li>
+            <b data-i18n="dl.s4">起動する</b>
+            <p data-i18n="dl.s4.body">初回は準備のために少し時間がかかります。タイトル画面にTownOfHost-Funのロゴが出れば導入できています。</p>
+          </li>
+        </ol>
+
+        <div class="wiki-alert wiki-alert-warning">
+          <p class="wiki-alert-title" data-i18n="dl.warn">注意</p>
+          <p data-i18n="dl.warn.body">Modを入れたAmong Usで公開ロビーを作成しないでください。</p>
+        </div>
+
+        <p>
+          うまく動かないときは <a href="/support">お問い合わせ</a> またはDiscordで質問してください。<br>
+          役職や設定の説明は <a href="/wiki">Wiki</a> にあります。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="dl.history">これまでのリリース</h2>
+          <div class="section-sub" data-i18n="dl.history.sub">GitHubのリリース一覧から読み込んでいます</div>
+        </div>
+      </div>
+      <div class="releases-list" id="release-history">
+        <div class="empty-state" data-i18n="common.loading">読み込み中...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/footer.js"></script>
+
+  <script type="module" src="/js/download.js"></script>
+</body>
+</html>

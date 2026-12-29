@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TownOfHost-Fun</title>
+  <!-- ogp -->
+  <meta name="description" content="Among Us の Mod「TownOfHost-Fun」の公式サイト。役職の説明、導入方法、最新リリースの情報をまとめています。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TownOfHost-Fun">
+  <meta property="og:title" content="TownOfHost-Fun">
+  <meta property="og:description" content="Among Us の Mod「TownOfHost-Fun」の公式サイト。役職の説明、導入方法、最新リリースの情報をまとめています。">
+  <meta property="og:url" content="https://town-of-host-fun.web.app/">
+  <meta property="og:image" content="https://town-of-host-fun.web.app/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TownOfHost_Fun">
+  <meta name="theme-color" content="#5b2fd4">
+  <!-- /ogp -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="140x140" href="/assets/tohf-icon.png">
+  <link rel="apple-touch-icon" href="/assets/tohf-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/i18n.js"></script>
+  <script src="/js/display-config.js"></script>
+  <script src="/js/hero-names.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+  <script src="/js/nav.js"></script>
+
+  <main>
+
+    <div id="site-banner" class="site-banner" style="display:none;"></div>
+
+    <section class="home-hero">
+      <h1 id="hero-name">TownOfHost-Fun</h1>
+      <script>
+        const hero = window.pickHeroName();
+        const heroEl = document.getElementById("hero-name");
+        heroEl.textContent = hero.text;
+        heroEl.style.fontSize = hero.size;
+      </script>
+      <p class="home-lead">
+        <span data-i18n="home.lead1">Among Us の Mod「TownOfHost-Fun」の公式サイトです。</span><br>
+        <span data-i18n="home.lead2">役職の説明や導入方法、最新リリースの情報をまとめています。</span>
+      </p>
+      <div id="release-countdown" class="release-countdown"></div>
+      <div class="home-actions">
+        <a class="btn" href="/download" data-i18n="home.btn.download">ダウンロード</a>
+        <a class="btn secondary" href="/wiki" data-i18n="home.btn.wiki">Wikiを開く</a>
+      </div>
+
+    </section>
+
+    <section>
+      <div class="home-grid">
+        <a class="home-card" href="/download">
+          <span class="home-card-kicker">Download</span>
+          <span class="home-card-title" data-i18n="home.card.download">最新版のダウンロード</span>
+          <span class="home-card-body" data-i18n="home.card.download.body">リリースの入手と、導入に必要な手順を確認できます。</span>
+        </a>
+        <a class="home-card" href="/terms-of-use">
+          <span class="home-card-kicker">Terms of Use</span>
+          <span class="home-card-title" data-i18n="home.card.terms">利用規約</span>
+          <span class="home-card-body" data-i18n="home.card.terms.body">TownOfHost-Funの利用規約を確認できます。</span>
+        </a>
+        <a class="home-card" href="/privacy-policy">
+          <span class="home-card-kicker">Privacy Policy</span>
+          <span class="home-card-title" data-i18n="home.card.privacy">プライバシーポリシー</span>
+          <span class="home-card-body" data-i18n="home.card.privacy.body">TownOfHost-Funおよび関連サービスでのデータの取り扱いについて。</span>
+        </a>
+        <a class="home-card" href="/support">
+          <span class="home-card-kicker">Support</span>
+          <span class="home-card-title" data-i18n="home.card.support">お問い合わせ</span>
+          <span class="home-card-body" data-i18n="home.card.support.body">不具合報告・質問・相談・意見・要望などはこちらから！</span>
+        </a>
+        <a class="home-card" href="/wiki">
+          <span class="home-card-kicker">Wiki</span>
+          <span class="home-card-title" data-i18n="home.card.wiki">役職と機能の説明</span>
+          <span class="home-card-body" data-i18n="home.card.wiki.body">全役職の能力・設定項目・チャットコマンドなどを記載しています。</span>
+        </a>
+
+        <a class="home-card" href="/technical-limits">
+          <span class="home-card-kicker">Technical Limits</span>
+          <span class="home-card-title" data-i18n="home.card.limits">Modで実現可能なこと</span>
+          <span class="home-card-body" data-i18n="home.card.limits.body">Modに役職や機能を提案する前にご確認ください。</span>
+        </a>
+        <a class="home-card" href="/role-porting">
+          <span class="home-card-kicker">Role Porting</span>
+          <span class="home-card-title" data-i18n="home.card.porting">役職の移植について</span>
+          <span class="home-card-body" data-i18n="home.card.porting.body">TownOfHost-Funの役職を別Modに移植する際の注意点について説明しています。</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="section-header">
+        <div>
+          <h2 id="releases-heading" data-i18n="home.releases">リリース</h2>
+          <div class="section-sub" id="releases-sub" data-i18n="home.releases.sub">最新リリース</div>
+        </div>
+        <button class="btn secondary" id="reload-releases" data-i18n="home.reload">再読み込み</button>
+      </div>
+      <div class="releases-list" id="releases-list">
+        <div class="empty-state" data-i18n="common.loading">読み込み中...</div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/footer.js"></script>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>
